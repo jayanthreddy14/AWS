@@ -70,6 +70,20 @@ on their priority, lower the number, higher the priority.
 
 Now, there are a lot of usecases where your instances in private subnet needs access to the internet. For instance, Database instance needs regular updates/patching to be done by downloading updates from the internet. This can be done securely using NAT Gateway which allows instances in the private subnet to connect to the internet via a secure route.
 
-Nat Gateways should be launched in Public Subnets (One per AZ). Something like below:
+Nat Gateway:
+
+NAT device enables instances in a private subnet to connect to the Internet or other AWS services but prevents the Internet from initiating connections with the instances.
+NAT gateway always resides inside the public subnet of an Availability Zone.
+Elastic IP must be attached to the NAT gateway while creating.
+NAT devices do not support IPv6 traffic, use an egress-only Internet gateway instead.
+
+
+Elastic IP address:
+
+Elastic IP addresses are static, persistent public IP addresses that can be associated and disassociated with the instance, as required.
+The elastic IP address is allocated at a VPC and owned by the account unless released.
+A Network Interface can be assigned either a Public IP or an Elastic IP. If you assign an instance, already having a Public IP, an Elastic IP, the public IP is released.
+Elastic IP addresses can be moved from one instance to another, which can be within the same or different VPC within the same account
+Elastic IP is charged for non-usage i.e. if it is not associated or associated with a stopped instance or an unattached Network Interface
 
 ![alt text](image-1.png)
