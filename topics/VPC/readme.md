@@ -28,22 +28,18 @@ For example, a VPC having 10.0.0.0/16 = 65,536 IPs can be broken down into 4 sub
 
 Types of Subnets:
 There are two types of subnets: Private and Public.
+
 Public Subnets: If you want your instance in a public subnet to communicate with the internet then you use public subnet. Generally, web facing instances are placed in Public subnets.
 
 Private Subnet: If a subnet doesn't have a route to the internet gateway, the subnet is known as a private subnet.
 Generally, your DB servers are places in private subnets.
 
-In the below diagram, we have added 1 Public and 1 Private subnet in each of the Availability zones.
 
- 
 
 Internet Gateway
 
 Internet Gateway allows communication between your VPC and the internet. Only one IGW can be attached to one VPC and vice-versa.
 
-In the below diagram, we have attached Internet Gateway to the VPC.
-
- 
 
 Internet gateway itself doesn’t provide access to the internet
 Route table must be associated with the subnets and routes should be defined.
@@ -52,12 +48,8 @@ A route table contains a set of rules, called routes, that are used to determine
 
 Public Subnet should have a route to the internet gateway while , Private subnet should have a route to the local network. As shown in the below diagram:
 
- 
-
-After attaching the route tables with the subnets, our diagram will look something like below
 
  
-
 Now, lets talk about another important feature of VPC:
 Security Groups
 
@@ -75,12 +67,6 @@ Default NACL allows all inbound and outbound traffic to your subnets.You can cre
 A network ACL contains rules and a priority assigned to each rule, rules are evaluated based
 on their priority, lower the number, higher the priority.
 
-Below is a sample NACL Rule:
-
- 
-After adding the NACL rules to your subnets, our diagram will look something like below:
-
- 
 
 Now, there are a lot of usecases where your instances in private subnet needs access to the internet. For instance, Database instance needs regular updates/patching to be done by downloading updates from the internet. This can be done securely using NAT Gateway which allows instances in the private subnet to connect to the internet via a secure route.
 
